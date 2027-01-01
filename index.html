@@ -57,36 +57,10 @@
     .brand h1 { margin: 0; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
     .lead { margin: 3px 0 0; color: var(--muted); font-size: 0.95rem; }
 
-    /* Kacheln */
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
-    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-    .tile a, .soon .card {
-      display: flex; gap: 12px; align-items: flex-start; height: 100%;
-      padding: 14px 15px; border-radius: var(--radius); color: inherit; text-decoration: none;
-      background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--shadow);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .tile a:hover, .tile a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); outline: none; }
-
-    /* Demnächst: ohne Link, gedämpft */
-    .soon .card { background: transparent; border: 1.5px dashed var(--line); box-shadow: none; opacity: 0.8; }
-
-    .icon {
-      flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 11px;
-      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
-    }
-    .soon .icon { color: var(--muted); background: color-mix(in srgb, var(--line) 22%, transparent); }
-    .text { min-width: 0; }
-    .tile strong, .soon strong { display: block; font-size: 1rem; line-height: 1.2; color: var(--accent); }
-    .soon strong { color: var(--muted); }
-    .tile span, .soon span.desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
-    .badge { display: inline-block; margin-top: 6px; padding: 1px 9px; border-radius: 999px; background: var(--line); color: var(--bg); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; }
-
-    /* Hervorhebung */
+    /* Hervorhebung: der Punkte-Zähler */
+    .feature-wrap { position: relative; margin-bottom: 16px; }
     .feature {
-      display: flex; gap: 20px; align-items: center; margin-bottom: 16px; padding: 22px 26px;
+      display: flex; gap: 20px; align-items: center; height: 100%; padding: 22px 26px;
       border-radius: var(--radius); color: var(--accent-ink); text-decoration: none;
       background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 72%, #000));
       box-shadow: var(--shadow-hover);
@@ -95,13 +69,72 @@
     .feature:hover, .feature:focus-visible { transform: translateY(-2px); outline: 3px solid var(--ink); outline-offset: 3px; }
     .feature .icon { width: 60px; height: 60px; padding: 10px; border-radius: 16px; color: var(--accent-ink); background: rgba(255, 255, 255, 0.18); }
     .feature strong { display: block; font-size: 1.6rem; line-height: 1.15; }
-    .feature span { display: block; margin-top: 4px; font-size: 1.05rem; line-height: 1.35; opacity: 0.95; }
-    .feature .kicker { display: inline-block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+    .feature .desc { display: block; margin-top: 4px; color: inherit; font-size: 1.05rem; line-height: 1.35; opacity: 0.95; }
+
+    /* Kacheln */
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .tile { position: relative; }
+    .tile a {
+      display: flex; gap: 12px; align-items: flex-start; height: 100%;
+      padding: 14px 15px; border-radius: var(--radius); color: inherit; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--edge); box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .tile a:hover, .tile a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--accent); outline: none; }
+
+    .icon {
+      flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 11px;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .text { min-width: 0; }
+    .tile strong { display: block; font-size: 1rem; line-height: 1.2; color: var(--accent); }
+    .desc { display: block; margin-top: 3px; color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+
+    /* Info-Knopf: nur auf schmalen Bildschirmen, dort sind die Beschreibungen eingeklappt */
+    .info {
+      display: none; place-items: center; position: absolute; top: 10px; right: 10px; z-index: 1;
+      width: 32px; height: 32px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%;
+      background: var(--surface); color: var(--accent); cursor: pointer;
+      font: italic 700 0.95rem/1 Georgia, "Times New Roman", serif;
+    }
+    .info:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     /* Fuß */
     footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 0.78rem; }
     footer p { margin: 2px 0; }
     footer a { color: inherit; }
+
+    /* Schmale Bildschirme: kompakter, Beschreibungen hinter dem i-Knopf */
+    @media (max-width: 719px) {
+      main { padding: 20px 14px 12px; }
+      .masthead { gap: 12px; padding-bottom: 14px; margin-bottom: 16px; }
+      .logo { width: 42px; height: 42px; padding: 8px; }
+      .brand h1 { font-size: 1.55rem; }
+      .lead { font-size: 0.88rem; }
+
+      .info { display: grid; }
+      .desc { display: none; }
+      .tile.open .desc { display: block; }
+
+      .tile a { flex-direction: column; gap: 8px; padding: 12px; }
+      .tile .icon { width: 36px; height: 36px; padding: 6px; }
+      .tile strong { font-size: 0.98rem; }
+      .tile .info { top: 8px; right: 8px; width: 30px; height: 30px; }
+
+      .feature-wrap { margin-bottom: 12px; }
+      .feature { gap: 14px; padding: 16px 52px 16px 16px; }
+      .feature .icon { width: 46px; height: 46px; padding: 8px; }
+      .feature strong { font-size: 1.3rem; }
+      .feature .desc { display: none; font-size: 0.95rem; }
+      .feature-wrap.open .desc { display: block; }
+      .feature-wrap .info { top: 50%; right: 14px; transform: translateY(-50%); color: var(--accent-ink); background: rgba(255, 255, 255, 0.18); }
+
+      .grid { gap: 10px; }
+      footer { font-size: 0.72rem; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
@@ -118,41 +151,49 @@
       </div>
     </header>
 
-    <a class="feature" href="spielblock-allgemein/">
-      <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="30" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 13 H22 M11 20 H22 M11 27 H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M27 12 V28 M23 24 L27 28 L31 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
-      <div class="text"><span class="kicker">Neu</span><strong>Punkte-Zähler</strong><span>Punkte je Runde für beliebige Kartenspiele. Für 2 bis 8 Spieler, mit Ziel, Korrektur und Endstand.</span></div>
-    </a>
+    <div class="feature-wrap">
+      <a class="feature" href="spielblock-allgemein/">
+        <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="30" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 13 H22 M11 20 H22 M11 27 H18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M27 12 V28 M23 24 L27 28 L31 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        <div class="text"><strong>Punkte-Zähler</strong><span id="desc-zaehler" class="desc">Punkte je Runde für beliebige Kartenspiele. Für 2 bis 8 Spieler, mit Ziel, Korrektur und Endstand.</span></div>
+      </a>
+      <button type="button" class="info" aria-expanded="false" aria-controls="desc-zaehler" aria-label="Info zum Punkte-Zähler">i</button>
+    </div>
 
     <ul class="grid">
       <li class="tile">
         <a href="triominos/">
           <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L35 32 L5 32 Z" fill="currentColor"/><path d="M20 5 L27.5 18.5 L12.5 18.5 Z" fill="var(--surface)"/></svg>
-          <div class="text"><strong>Triominos</strong><span>Punkte zählen, 2 bis 6 Spieler.</span></div>
+          <div class="text"><strong>Triominos</strong><span id="desc-triominos" class="desc">Punkte zählen, 2 bis 6 Spieler.</span></div>
         </a>
+        <button type="button" class="info" aria-expanded="false" aria-controls="desc-triominos" aria-label="Info zu Triominos">i</button>
       </li>
       <li class="tile">
         <a href="dart/">
           <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="5"/></g><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
-          <div class="text"><strong>Darts</strong><span>X01 und Around the Clock, bis 6 Spieler.</span></div>
+          <div class="text"><strong>Darts</strong><span id="desc-darts" class="desc">X01 und Around the Clock, bis 6 Spieler.</span></div>
         </a>
+        <button type="button" class="info" aria-expanded="false" aria-controls="desc-darts" aria-label="Info zu Darts">i</button>
       </li>
       <li class="tile">
         <a href="wizard/">
           <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L24 16 L37 20 L24 24 L20 37 L16 24 L3 20 L16 16 Z" fill="currentColor"/></svg>
-          <div class="text"><strong>Wizard</strong><span>Ansagen und Stiche, 3 bis 6 Spieler.</span></div>
+          <div class="text"><strong>Wizard</strong><span id="desc-wizard" class="desc">Ansagen und Stiche, 3 bis 6 Spieler.</span></div>
         </a>
+        <button type="button" class="info" aria-expanded="false" aria-controls="desc-wizard" aria-label="Info zu Wizard">i</button>
       </li>
       <li class="tile">
         <a href="skat/">
           <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C14 14 4 18 4 26 C4 31 9 33 13 30 C13 33 11 35 9 37 L31 37 C29 35 27 33 27 30 C31 33 36 31 36 26 C36 18 26 14 20 4 Z" fill="currentColor"/></svg>
-          <div class="text"><strong>Skat</strong><span>Augen, Reizwert und Spielwert, für 3 Spieler.</span></div>
+          <div class="text"><strong>Skat</strong><span id="desc-skat" class="desc">Augen, Reizwert und Spielwert, für 3 Spieler.</span></div>
         </a>
+        <button type="button" class="info" aria-expanded="false" aria-controls="desc-skat" aria-label="Info zu Skat">i</button>
       </li>
       <li class="tile">
         <a href="kniffel/">
           <svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><circle cx="14" cy="14" r="2.8"/><circle cx="26" cy="14" r="2.8"/><circle cx="20" cy="20" r="2.8"/><circle cx="14" cy="26" r="2.8"/><circle cx="26" cy="26" r="2.8"/></g></svg>
-          <div class="text"><strong>Kniffel</strong><span>Punkteblatt mit Summen und Bonus.</span></div>
+          <div class="text"><strong>Kniffel</strong><span id="desc-kniffel" class="desc">Punkteblatt mit Summen und Bonus.</span></div>
         </a>
+        <button type="button" class="info" aria-expanded="false" aria-controls="desc-kniffel" aria-label="Info zu Kniffel">i</button>
       </li>
     </ul>
 
@@ -161,5 +202,15 @@
       <p>Quelltext: <a href="https://github.com/spieletafel">github.com/spieletafel</a> · MIT-Lizenz</p>
     </footer>
   </main>
+  <script>
+    // Info-Knöpfe klappen die Beschreibung der Kachel auf und zu (nur auf schmalen Bildschirmen sichtbar).
+    for (const btn of document.querySelectorAll('.info')) {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        btn.parentElement.classList.toggle('open', open);
+      });
+    }
+  </script>
 </body>
 </html>
