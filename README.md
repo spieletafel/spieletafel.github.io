@@ -1,6 +1,6 @@
 # Spieletafel
 
-Startseite für die Web-Apps rund um Brettspiele unter <https://spieletafel.github.io/>.
+Startseite für die Web-Apps rund um Gesellschaftsspiele unter <https://spieletafel.github.io/>.
 
 ## Eine App eintragen
 
