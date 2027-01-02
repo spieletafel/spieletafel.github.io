@@ -47,6 +47,13 @@ export const ABSAGEN = {
   schwarz: { name: 'schwarz', ziel: null, gegen: 30 },
 };
 
+const ABSAGE_STUFEN = ['90', '60', '30', 'schwarz'];
+
+// Alle Stufen, die in einer Absage stecken. Wer „keine 60“ sagt, hat „keine 90“ mit abgesagt:
+// Übersprungene Stufen werden in die Abrechnung einbezogen (TSR 6.4.3).
+export const absageStufen = (absage) =>
+  absage === null ? [] : ABSAGE_STUFEN.slice(0, ABSAGE_STUFEN.indexOf(String(absage)) + 1);
+
 const PARTEIEN = ['re', 'kontra'];
 const PARTEI_NAME = { re: 'Re', kontra: 'Kontra' };
 const MINUS = '\u2212';
@@ -241,11 +248,15 @@ export function auswerten(eingabe, modus, bock = 1) {
   }
   const netto = sonder.re - sonder.kontra; // TSR 7.2.3: Sonderpunkte werden zuerst verrechnet
 
-  // Erreicht gegen Absage (TSR 7.2.2 e/f)
-  const erreicht = (p) => {
-    const gegen = s.absagen[gegenpartei(p)];
-    return gegen !== null && augen[p] >= ABSAGEN[gegen].gegen;
-  };
+  // Erreicht gegen Absage (TSR 7.2.2 e/f): je abgesagter Stufe ein Punkt, auch für übersprungene (6.4.3)
+  const erreicht = (p) =>
+    absageStufen(s.absagen[gegenpartei(p)])
+      .filter((stufe) => augen[p] >= ABSAGEN[stufe].gegen)
+      .map((stufe) => ({
+        seite: p,
+        text: `${PARTEI_NAME[p]} erreicht ${ABSAGEN[stufe].gegen} Augen gegen „${ABSAGEN[stufe].name}“`,
+        wert: 1,
+      }));
 
   let vRe;
   if (sieger) {
@@ -260,26 +271,19 @@ export function auswerten(eingabe, modus, bock = 1) {
       if (s.ansagen[p]) punkte.push({ seite: sieger, text: `${PARTEI_NAME[p]} angesagt`, wert: 2 });
     }
     for (const p of PARTEIEN) {
-      if (s.absagen[p] !== null) {
-        punkte.push({
-          seite: sieger,
-          text: `${PARTEI_NAME[p]} hat „${ABSAGEN[s.absagen[p]].name}“ abgesagt`,
-          wert: 1,
-        });
+      for (const stufe of absageStufen(s.absagen[p])) {
+        punkte.push({ seite: sieger, text: `${PARTEI_NAME[p]} hat „${ABSAGEN[stufe].name}“ abgesagt`, wert: 1 });
       }
     }
-    if (erreicht(sieger)) {
-      punkte.push({ seite: sieger, text: `${PARTEI_NAME[sieger]} erreicht ${ABSAGEN[s.absagen[gegenpartei(sieger)]].gegen} Augen gegen die Absage`, wert: 1 });
-    }
+    punkte.push(...erreicht(sieger));
     const summe = punkte.reduce((a, x) => a + x.wert, 0);
     const wertGewinner = summe + (sieger === 're' ? netto : -netto);
     vRe = sieger === 're' ? wertGewinner : negiere(wertGewinner);
     posten.unshift(...punkte);
   } else {
     // Niemand gewinnt (TSR 7.1.3): nur Punkte für das Erreichen und Sonderpunkte
-    if (erreicht('re')) posten.unshift({ seite: 're', text: `Re erreicht ${ABSAGEN[s.absagen.kontra].gegen} Augen gegen die Absage`, wert: 1 });
-    if (erreicht('kontra')) posten.unshift({ seite: 'kontra', text: `Kontra erreicht ${ABSAGEN[s.absagen.re].gegen} Augen gegen die Absage`, wert: 1 });
-    vRe = (erreicht('re') ? 1 : 0) - (erreicht('kontra') ? 1 : 0) + netto;
+    posten.unshift(...erreicht('re'), ...erreicht('kontra'));
+    vRe = erreicht('re').length - erreicht('kontra').length + netto;
   }
 
   // Jeder Spieler: Plus für die Siegerpartei, Minus für die Verlierer, 0 beim Aussetzen (TSR 10.1.2).

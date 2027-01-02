@@ -109,10 +109,12 @@
     /* Info-Knopf: nur auf schmalen Bildschirmen, dort sind die Beschreibungen eingeklappt */
     .info {
       display: none; place-items: center; position: absolute; top: 10px; right: 10px; z-index: 1;
-      width: 32px; height: 32px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%;
+      width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
       background: var(--surface); color: var(--accent); cursor: pointer;
       font: italic 700 0.95rem/1 Georgia, "Times New Roman", serif;
     }
+    /* Sichtbarer Kreis kleiner als die 44 px große Tippfläche */
+    .info::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid currentColor; border-radius: 50%; }
     .info:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     /* Fuß */
@@ -135,10 +137,10 @@
       .tile a { flex-direction: column; gap: 8px; padding: 12px; }
       .tile .icon { width: 36px; height: 36px; padding: 6px; }
       .tile strong { font-size: 0.98rem; }
-      .tile .info { top: 8px; right: 8px; width: 30px; height: 30px; }
+      .tile .info { top: 4px; right: 4px; }
 
       .feature-wrap { margin-bottom: 12px; }
-      .feature { gap: 14px; padding: 16px 52px 16px 16px; }
+      .feature { gap: 14px; padding: 16px 66px 16px 16px; }
       .feature .icon { width: 46px; height: 46px; padding: 8px; }
       .feature strong { font-size: 1.3rem; }
       .feature .desc { display: none; font-size: 0.95rem; }
@@ -218,10 +220,10 @@
     </ul>
 
     <footer>
-      <p>Inoffizielle Hilfsmittel. Spielnamen und Marken gehören den jeweiligen Rechteinhabern und stehen in keiner Verbindung zu diesen Seiten.</p>
+      <p>Inoffizielle Hilfsmittel. Spielnamen und Marken gehören den jeweiligen Rechteinhabern. Diese Seiten stehen in keiner Verbindung zu ihnen.</p>
       <p>Quelltext: <a href="https://github.com/spieletafel">github.com/spieletafel</a> · MIT-Lizenz</p>
       <p>Fehler melden oder mitentwickeln: <a href="https://github.com/spieletafel/spieletafel.github.io/issues">GitHub-Issues</a></p>
-      <p>Datenschutz: Diese Seite verarbeitet keine personenbezogenen Daten. Spielstände bleiben im Browser. Der Hosting-Dienst GitHub protokolliert beim Aufruf technische Zugriffsdaten, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+      <p>Datenschutz: kein Konto, kein Tracking. Namen und Spielstände bleiben in deinem Browser. Beim Aufruf verarbeitet GitHub als Hosting-Dienst technische Zugriffsdaten wie die IP-Adresse, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
     </footer>
   </main>
   <script>

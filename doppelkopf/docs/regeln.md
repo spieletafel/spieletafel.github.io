@@ -54,8 +54,10 @@ Es wird nach der **Plus-Minus-Wertung** gewertet (TSR 7.2.2). Die Spieler der Si
 | Gegenpartei unter 90, unter 60, unter 30 gespielt | je 1 | 7.2.2 (a) |
 | Gegenpartei schwarz gespielt | 1 | 7.2.2 (a) |
 | Re angesagt, Kontra angesagt | je 2 | 7.2.2 (b) |
-| Jede Absage (keine 90, keine 60, keine 30, schwarz) | je 1 | 7.2.2 (c), (d) |
-| Erreicht gegen die Absage: 120 gegen keine 90, 90 gegen keine 60, 60 gegen keine 30, 30 gegen schwarz | 1 | 7.2.2 (e), (f) |
+| Jede abgesagte Stufe (keine 90, keine 60, keine 30, schwarz), auch übersprungene | je 1 | 7.2.2 (c), (d), 6.4.3 |
+| Erreicht gegen die Absage: 120 gegen keine 90, 90 gegen keine 60, 60 gegen keine 30, 30 gegen schwarz | je 1 | 7.2.2 (e), (f), 6.4.3 |
+
+**Übersprungene Stufen zählen mit.** Wer „keine 60“ absagt, hat damit auch „keine 90“ abgesagt und bekommt zwei Punkte, bei „schwarz“ sind es vier. Der Text: „Es werden in diesem Fall alle Stufen in die Abrechnung mit einbezogen“ (TSR 6.4.3). Dasselbe gilt für das Erreichen gegen eine Absage.
 
 Die Absage-Punkte (c, d) zählen für die Siegerpartei, unabhängig davon, welche Partei die Absage gemacht hat. Ohne Sieger zählen nur (e) und (f) und die Sonderpunkte (TSR 7.1.3).
 
