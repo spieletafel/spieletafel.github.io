@@ -10,15 +10,20 @@
   <meta name="apple-mobile-web-app-title" content="Doppelkopf">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Doppelkopf-Zähler für 4 bis 6 Spieler: Augen, Ansagen, Absagen und Sonderpunkte nach den Turnierregeln des DDV. Offline nutzbar.">
-  <meta property="og:title" content="Doppelkopf-Zähler">
-  <meta property="og:description" content="Doppelkopf-Zähler für 4 bis 6 Spieler nach den Turnierregeln des DDV. Offline nutzbar.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://spieletafel.github.io/doppelkopf/icons/icon-512.png">
   <title>Doppelkopf-Zähler</title>
+  <link rel="canonical" href="https://spieletafel.github.io/doppelkopf/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spieletafel">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Doppelkopf-Zähler">
+  <meta property="og:description" content="Doppelkopf-Zähler für 4 bis 6 Spieler: Augen, Ansagen, Absagen und Sonderpunkte nach den Turnierregeln des DDV. Offline nutzbar.">
+  <meta property="og:url" content="https://spieletafel.github.io/doppelkopf/">
+  <meta property="og:image" content="https://spieletafel.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <!-- Symbole (Linien-Icons) -->
@@ -133,7 +138,7 @@
 
       <footer class="legal small muted">
         <p>Inoffizielles Hilfsmittel. Spielnamen und Marken gehören den jeweiligen Rechteinhabern.</p>
-        <p>Datenschutz: Keine personenbezogenen Daten, Spielstände bleiben im Browser. Der Hosting-Dienst GitHub protokolliert beim Aufruf technische Zugriffsdaten, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+        <p>Datenschutz: kein Konto, kein Tracking. Namen und Spielstände bleiben in deinem Browser. Beim Aufruf verarbeitet GitHub als Hosting-Dienst technische Zugriffsdaten wie die IP-Adresse, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
         <p><a href="https://github.com/spieletafel/Doppelkopf/issues">Fehler melden</a></p>
       </footer>
     </section>
@@ -196,7 +201,7 @@
           <h2 id="ranking-title">Rangliste</h2>
           <span id="ranking-mode" class="pill"></span>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabelle der Rangliste">
           <table class="ranking">
             <thead>
               <tr>
@@ -273,6 +278,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="js/app.js?v=1"></script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
