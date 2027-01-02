@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f3b2a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Doppelkopf">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Doppelkopf-Zähler für 4 bis 6 Spieler: Augen, Ansagen, Absagen und Sonderpunkte nach den Turnierregeln des DDV. Offline nutzbar.">
+  <meta property="og:title" content="Doppelkopf-Zähler">
+  <meta property="og:description" content="Doppelkopf-Zähler für 4 bis 6 Spieler nach den Turnierregeln des DDV. Offline nutzbar.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://spieletafel.github.io/doppelkopf/icons/icon-512.png">
+  <title>Doppelkopf-Zähler</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <!-- Symbole (Linien-Icons) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="15" rx="2"/><path d="M9 3h9a2 2 0 012 2v11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4v16"/></symbol>
+  </svg>
+
+  <div class="table-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <main id="main">
+
+    <!-- ===== Startseite: Spieler, Spielmodus, Ziel ===== -->
+    <section id="setup" class="screen" aria-labelledby="setup-title" hidden>
+      <header class="hero">
+        <svg class="hero-icon i" aria-hidden="true"><use href="#i-card"/></svg>
+        <h1 id="setup-title" tabindex="-1">Doppelkopf-Zähler</h1>
+        <p class="muted">Punkte für 4 bis 6 Spieler nach den Turnierregeln des Deutschen Doppelkopf-Verbandes</p>
+      </header>
+
+      <section id="resume" class="card resume" aria-labelledby="resume-title" hidden>
+        <div class="resume-text">
+          <p class="eyebrow">Spiel läuft noch</p>
+          <h2 id="resume-title" class="resume-title"></h2>
+          <p id="resume-players" class="muted small"></p>
+        </div>
+        <div class="resume-actions">
+          <button type="button" id="btn-resume" class="primary">Zurück zum laufenden Spiel</button>
+          <button type="button" id="btn-discard" class="ghost">Verwerfen</button>
+        </div>
+      </section>
+
+      <form id="setup-form" class="setup-grid" novalidate>
+        <div class="card">
+          <div class="card-head">
+            <h2>Spieler</h2>
+            <span id="player-count" class="pill"></span>
+          </div>
+          <fieldset class="field">
+            <legend>
+              Anzahl der Spieler
+              <button type="button" class="info-btn" id="btn-info" aria-label="Erklärung der Spielmodi">i</button>
+            </legend>
+            <div id="count-options" class="segments"></div>
+            <p id="count-hint" class="hint small muted"></p>
+          </fieldset>
+          <fieldset class="field" id="variante-field" hidden>
+            <legend>Sechs Spieler: Spielmodus</legend>
+            <div id="variante-options" class="segments"></div>
+            <p id="variante-hint" class="hint small muted"></p>
+          </fieldset>
+          <ol id="player-list" class="player-edit"></ol>
+          <p class="hint muted small">Leere Namen werden zu „Spieler 1“, „Spieler 2“ usw. Die Reihenfolge ist die Sitzreihenfolge.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Spielregeln</h2></div>
+          <fieldset class="field">
+            <legend>Ziel</legend>
+            <div id="ziel-options" class="segments"></div>
+            <p id="ziel-hint" class="hint small muted"></p>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Erlaubte Soli</legend>
+            <div id="solo-options" class="segments solo-row"></div>
+            <p id="solo-hint" class="hint small muted"></p>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Bockrunden</legend>
+            <div class="segments">
+              <input type="checkbox" id="bock-an" name="bock">
+              <label for="bock-an">Bockrunden anbieten</label>
+            </div>
+            <p class="hint small muted">Der Knopf „Bockrunde starten“ erscheint unter „Spiel eintragen“. Ab dem nächsten Spiel zählen alle Punkte doppelt, bis jeder Mitspieler einmal gegeben hat. Hausregel, nicht in den Turnierregeln.</p>
+          </fieldset>
+          <p class="small muted">Grundlage: <a href="docs/regeln.md">Regeln und offene Punkte</a>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Einstellung</h2></div>
+          <label class="check">
+            <input type="checkbox" id="keep-awake">
+            <span>Keine Bildschirmsperre</span>
+          </label>
+          <p id="keep-hint" class="hint small muted">Der Bildschirm bleibt wach, solange die App offen ist. Das ist bei einer langen Runde praktisch.</p>
+        </div>
+      </form>
+
+      <button type="submit" form="setup-form" id="btn-start" class="primary big start">
+        Spiel starten <svg class="i" aria-hidden="true"><use href="#i-next"/></svg>
+      </button>
+
+      <section class="card" aria-labelledby="weitere-titel">
+        <div class="card-head"><h2 id="weitere-titel">Weitere Zähler</h2></div>
+        <ul class="link-list">
+          <li><a href="../">Übersicht aller Zähler</a></li>
+          <li><a href="../dart/">Darts</a></li>
+          <li><a href="../kniffel/">Kniffel</a></li>
+          <li><a href="../skat/">Skat</a></li>
+          <li><a href="../spielblock-allgemein/">Punkte-Zähler (allgemein)</a></li>
+          <li><a href="../triominos/">Triominos</a></li>
+          <li><a href="../wizard/">Wizard</a></li>
+        </ul>
+      </section>
+
+      <footer class="legal small muted">
+        <p>Inoffizielles Hilfsmittel. Spielnamen und Marken gehören den jeweiligen Rechteinhabern.</p>
+        <p>Datenschutz: Keine personenbezogenen Daten, Spielstände bleiben im Browser. Der Hosting-Dienst GitHub protokolliert beim Aufruf technische Zugriffsdaten, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+        <p><a href="https://github.com/spieletafel/Doppelkopf/issues">Fehler melden</a></p>
+      </footer>
+    </section>
+
+    <!-- ===== Spielansicht: Stand, Eingabe, Rechenschritte ===== -->
+    <section id="game" class="screen screen-game" aria-labelledby="game-title" hidden>
+      <div class="game-head">
+        <header class="game-top">
+          <div class="round-info">
+            <p id="round-eyebrow" class="eyebrow"></p>
+            <h1 id="game-title" class="round-title" tabindex="-1">Doppelkopf</h1>
+          </div>
+          <div class="top-actions">
+            <span id="sperre-pill" class="pill" hidden>Ohne Sperre</span>
+            <span id="bock-pill" class="pill" hidden></span>
+            <button type="button" class="ghost chip" id="btn-undo">
+              <svg class="i" aria-hidden="true"><use href="#i-undo"/></svg> Letzte Aktion
+            </button>
+            <button type="button" class="ghost chip" id="btn-beenden">Spiel beenden</button>
+            <button type="button" class="ghost chip" id="btn-new">Neues Spiel</button>
+          </div>
+        </header>
+        <section id="standings" class="standings" aria-label="Zwischenstand"></section>
+      </div>
+
+      <div class="game-layout">
+        <div class="input-col">
+          <section id="eingabe" class="card entry" aria-labelledby="eingabe-title">
+            <h2 id="eingabe-title" class="sr-only">Spiel eintragen</h2>
+            <p id="end-banner" class="banner" hidden></p>
+            <button type="button" class="primary big" id="btn-eintragen">
+              Spiel eintragen <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+            <button type="button" class="ghost" id="btn-bock" hidden>Bockrunde starten</button>
+            <p id="eintragen-hint" class="hint small muted"></p>
+            <button type="button" class="ghost" id="btn-endstand" hidden>Endstand anzeigen</button>
+          </section>
+        </div>
+
+        <details class="card history-col" id="history-panel" open>
+          <summary class="card-head">
+            <h2>Rechenschritte</h2>
+            <span id="history-count" class="pill"></span>
+          </summary>
+          <ol id="history" class="history-scroll" aria-label="Rechenschritte, neueste zuerst"></ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Endstand ===== -->
+    <section id="ende" class="screen" aria-labelledby="ende-title" hidden>
+      <header class="hero">
+        <svg class="hero-icon i" aria-hidden="true"><use href="#i-table"/></svg>
+        <h1 id="ende-title" tabindex="-1">Endstand</h1>
+        <p id="end-info" class="muted"></p>
+      </header>
+
+      <section class="card" aria-labelledby="ranking-title">
+        <div class="card-head">
+          <h2 id="ranking-title">Rangliste</h2>
+          <span id="ranking-mode" class="pill"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="ranking">
+            <thead>
+              <tr>
+                <th scope="col">Platz</th>
+                <th scope="col">Name</th>
+                <th scope="col" class="num">Punkte</th>
+                <th scope="col" class="num">Spiele</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="end-actions">
+        <button type="button" id="btn-rueckspiel" class="primary big">Rückspiel mit denselben Spielern</button>
+        <button type="button" id="btn-neu" class="ghost">Neues Spiel</button>
+        <button type="button" id="btn-zurueck" class="ghost">Zurück zum Spiel</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Spiel eintragen oder korrigieren -->
+  <dialog id="spiel-dialog" class="sheet sheet-wide" aria-labelledby="spiel-dialog-title">
+    <form id="spiel-form" class="sheet-body" novalidate>
+      <h2 id="spiel-dialog-title">Spiel eintragen</h2>
+      <div id="spiel-felder"></div>
+      <section id="vorschau" class="preview" aria-live="polite"></section>
+      <p id="fehler" class="error" role="status" hidden></p>
+      <div class="sheet-actions">
+        <button type="button" class="ghost" id="btn-abbrechen">Abbrechen</button>
+        <button type="submit" class="primary" id="btn-speichern">Eintragen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bestätigung -->
+  <dialog id="dialog" class="sheet" aria-labelledby="dialog-title">
+    <form method="dialog" class="sheet-body">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text" class="muted"></p>
+      <div class="sheet-actions">
+        <button type="submit" value="cancel" class="ghost">Abbrechen</button>
+        <button type="submit" value="ok" id="dialog-ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Erklärung der Spielmodi -->
+  <dialog id="info-dialog" class="sheet sheet-wide" aria-labelledby="info-title">
+    <div class="sheet-body">
+      <h2 id="info-title">Spielmodi</h2>
+      <dl class="modi">
+        <dt>4 Spieler</dt>
+        <dd>Alle spielen. Zwei Spieler mit den Kreuz-Damen bilden die Re-Partei, die beiden anderen die Kontra-Partei.</dd>
+        <dt>5 Spieler</dt>
+        <dd>Der Geber setzt aus und bekommt weder Plus- noch Minuspunkte (DDV-Turnierregeln 10.1). Die übrigen vier spielen wie am Vierertisch.</dd>
+        <dt>6 Spieler, zwei setzen aus</dt>
+        <dd>Je Spiel setzen zwei Spieler aus und bekommen keine Punkte. Die übrigen vier spielen zwei gegen zwei. Die Regeln für Sechser-Tische sind im DDV-Text nicht festgelegt, siehe docs/regeln.md.</dd>
+        <dt>6 Spieler, drei Re-Damen</dt>
+        <dd>Alle sechs spielen, drei gegen drei, mit 360 Augen statt 240. Wie die Karten verteilt werden und wo die Schwellen liegen, ist nicht belegt, siehe docs/regeln.md.</dd>
+      </dl>
+      <dl class="modi">
+        <dt>Soli</dt>
+        <dd>Ein Spieler spielt allein gegen die drei anderen. Farbsolo in Kreuz, Pik, Herz oder Karo, Damensolo, Bubensolo und Fleischloser (DDV-Turnierregeln 2.3.3 bis 2.3.7). Der Solospieler zählt dreifach, jeder Gegner einfach (7.2.4). Sonderpunkte gibt es beim Solo nicht. Der Spielleiter wählt auf der Startseite, welche Soli erlaubt sind.</dd>
+      </dl>
+      <p class="small muted">Die Punktwertung ist in allen Modi gleich (DDV-Turnierregeln 7.2).</p>
+      <div class="sheet-actions">
+        <button type="button" class="primary" id="info-schliessen">Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
